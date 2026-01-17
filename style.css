@@ -1,0 +1,250 @@
+:root {
+  --primary: #3b82f6;
+  --glass: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.18);
+  --muted: rgba(255, 255, 255, 0.55);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  color: #fff;
+  background:
+    radial-gradient(circle at top left, #1e3a8a, #020617 60%),
+    radial-gradient(circle at bottom right, #2563eb, #020617 60%);
+  background-attachment: fixed;
+}
+
+/* ================= HEADER ================= */
+header {
+  max-width: 1280px;
+  margin: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.logo-icon {
+  background: var(--primary);
+  padding: 0.6rem;
+  border-radius: 0.75rem;
+}
+
+.search {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* INPUT */
+.search input {
+  flex: 1;
+  padding: 0.8rem 1rem 0.8rem 2.8rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: white;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+/* ICON */
+.search span {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* BUTTON */
+.search button {
+  padding: 0.8rem 1.2rem;
+  border-radius: 1rem;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+/* HOVER & ACTIVE */
+.search button:hover {
+  background: #2563eb;
+}
+
+.search button:active {
+  transform: scale(0.96);
+}
+
+
+/* ================= MAIN ================= */
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 2rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.location h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+.location p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ================= WEATHER ================= */
+.weather-main {
+  margin: 3rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.weather-icon {
+  font-size: clamp(5rem, 15vw, 11rem);
+}
+
+.temp {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.temp-value {
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.temp-unit {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-top: 0.5rem;
+  color: var(--primary);
+}
+
+.condition {
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  color: var(--muted);
+}
+
+/* ================= METRICS ================= */
+.metrics {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  padding: 1.3rem;
+  border-radius: 1.5rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.card-value {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.card-sub {
+  font-size: 0.7rem;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ================= FOOTER ================= */
+footer {
+text-align: center;
+  margin-top: 4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ================= BREAKPOINTS ================= */
+@media (min-width: 768px) {
+  .weather-main {
+    flex-direction: row;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  main {
+    text-align: left;
+  }
+
+  .location,
+  .high-low {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  header {
+    padding: 2rem;
+  }
+
+  main {
+    padding: 3rem 2rem 5rem;
+  }
+
+  .metrics {
+    gap: 1.5rem;
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@1" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <span class="material-symbols-outlined">cloud_sync</span>
+    </div>
+    <strong>Weather Cast</strong>
+  </div>
+
+  <div class="search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="text" placeholder="Search for a city..." id="getCity">
+    <button onclick="getCity()">Search</button>
+  </div>
+</header>
+
+<main>
+  <div class="location">
+    <h1 id="cityName"></h1>
+    <p id="date"></p>
+  </div>
+
+  <div class="weather-main">
+    <span id="isDayOrNight" class="material-symbols-outlined weather-icon">
+      partly_cloudy_day
+    </span>
+
+    <div>
+      <div class="temp">
+        <div class="temp-value" id="temp"></div>
+        <div class="temp-unit">°C</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="metrics">
+    <div class="card">
+      <div class="card-header">Wind <span class="material-symbols-outlined">air</span></div>
+      <div class="card-value" id="windSpeed">--</div>
+      <div class="card-sub">NE</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Humidity <span class="material-symbols-outlined">humidity_low</span></div>
+      <div class="card-value" id="Humidity">--</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">UV Index <span class="material-symbols-outlined">light_mode</span></div>
+      <div class="card-value" id="uvIndex">--</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Visibility <span class="material-symbols-outlined">visibility</span></div>
+      <div class="card-value" id="visibility"> --</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Pressure <span class="material-symbols-outlined">compress</span></div>
+      <div class="card-value" id="Pressure">--</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Dew Point <span class="material-symbols-outlined">water_drop</span></div>
+      <div class="card-value" id="Dew">--</div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+     <p>
+    © 2026 Weather App. All Rights Reserved.
+  </p>
+  <p>
+    Weather data powered by <span>WeatherAPI</span>
+  </p>
+  <p>
+    Designed & Developed by <span>Hanzala</span>
+  </p>
+  </footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
